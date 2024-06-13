@@ -12,7 +12,16 @@ The main part of the `json` file consists of the following keys and entry types.
 
 ## References
 
-References are stored as a list of strings in the `"references"` key of the main entry. Each string must be a DOI number of a paper, etc., that should be referred.
+References are stored as a list of dictionaries in the `"references"` key of the main entry. Dictionary must contain the following entries:
+
+- `"id"`: The ID of the entry, either a DOI number or a URL to a reference without a DOI.
+- `"author"`: Name of the author(s), in the same fashion as to be displayed on the website.
+- `"year"`: Integer of the publication year.
+
+**Important**: There are two possibilities to enter data here:
+
+- DOI only: In this case the `"id"` field holds the DOI number only, the `"author"` field must be empty and the `"year"` must contain `0`.
+- Author year: In this case, enter a valid URL in the ID field and add an author name and a year. 
 
 ## RIMS Scheme section
 
